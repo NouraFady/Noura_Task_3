@@ -30,6 +30,21 @@ export default function AllPerks() {
 
 */
 
+// useEffect Hook #1: Initial Data Loading
+useEffect(() => {
+    loadAllPerks()
+  }, [])
+
+// useEffect Hook #2: Auto-search on Input Change
+  useEffect(() => {
+    // Set up a 600ms delay before triggering a new search
+    const delay = setTimeout(() => {
+      loadAllPerks()
+    }, 600)
+
+    return () => clearTimeout(delay)
+  }, [searchQuery, merchantFilter])
+
   
   useEffect(() => {
     // Extract all merchant names from perks array
@@ -136,6 +151,8 @@ export default function AllPerks() {
                 type="text"
                 className="input"
                 placeholder="Enter perk name..."
+                value={searchQuery} // controlled input
+                onChange={e => setSearchQuery(e.target.value)} // update searchQuery state
                 
               />
               <p className="text-xs text-zinc-500 mt-1">
@@ -151,7 +168,8 @@ export default function AllPerks() {
               </label>
               <select
                 className="input"
-                
+                value={merchantFilter} //  controlled select
+                onChange={e => setMerchantFilter(e.target.value)} //  update merchantFilter state
               >
                 <option value="">All Merchants</option>
                 
